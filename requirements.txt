@@ -2,4 +2,3 @@ sounddevice
 scipy
 openai
 flask
-python-dotenv
