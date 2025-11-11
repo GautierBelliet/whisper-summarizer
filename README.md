@@ -1,117 +1,123 @@
-# WhisperSummarizer – Transcription & Résumé en temps réel
+# WhisperSummarizer – Real-Time Audio Transcription & Summarization
 
-WhisperSummarizer est un projet personnel conçu pour assister une personne malentendante (dans ce cas, mon grand-père) lors de repas de famille.  
-Il transcrit en continu l’audio ambiant à l’aide de Whisper, génère des résumés grâce à l’API OpenAI, et affiche le tout via une interface web locale (Flask).
-
----
-
-## 🚀 Fonctionnalités
-
-- 🎙️ Enregistrement audio en continu avec "sounddevice"
-- 🧠 Transcription locale avec ["whisper.cpp"](https://github.com/ggerganov/whisper.cpp)
-- ✍️ Résumés courts et globaux générés avec GPT (via OpenAI API)
-- 🌐 Interface web simple en local (auto-refresh)
-- 📁 Sauvegarde automatique des logs dans des dossiers horodatés
+WhisperSummarizer is a personal project designed to assist a hearing-impaired person (in this case, my grandfather) during family meals.  
+It continuously transcribes ambient audio using Whisper, summarizes the content via the OpenAI API, and displays it through a local web interface (Flask).
 
 ---
 
-## 🧱 Technologies utilisées
+## 🚀 Features
+
+- 🎙️ Continuous audio recording with "sounddevice"
+- 🧠 Local transcription using ["whisper.cpp"](https://github.com/ggerganov/whisper.cpp)
+- ✍️ Short and global summaries generated with GPT (via OpenAI API)
+- 🌐 Simple local web interface (auto-refresh)
+- 📁 Automatic log saving in timestamped folders
+
+---
+
+## 🧱 Technologies Used
 
 - Python 3
-- Flask (serveur web local)
-- Whisper.cpp (compilé avec GPU CUDA/cuBLAS)
-- OpenAI GPT (résumés textuels)
-- Threading (pour exécuter l’enregistrement + traitement en parallèle)
+- Flask (local web server)
+- Whisper.cpp (compiled with GPU CUDA/cuBLAS)
+- OpenAI GPT (text summarization)
+- Threading (to run recording and processing in parallel)
 
 ---
 
-## ⚠️ Limitations connues
+## ⚠️ Known Limitations
 
-- Qualité audio : le micro n’étant pas directionnel, les résumés peuvent manquer de cohérence, les bruits parasites empêchent la transcription
-- Diarisation non intégrée : les échanges à plusieurs voix sont très peu compris
-- Résumés perfectibles : traitement encore simple et basé sur peu de contexte
-- Interface rudimentaire, pensée pour un usage local et immédiat
+- Audio quality: the microphone is not directional, which can affect the relevance of summaries; background noise hinders transcription
+- No speaker diarization: multi-speaker conversations are poorly interpreted
+- Basic summaries: the process is still simple and lacks deep context
+- Rudimentary interface, designed for local and immediate use
 
 ---
 
-## 🔧 Pistes d'amélioration
+## 🔧 Potential Improvements
 
-- Intégrer une détection de voix + réduction de bruit (preprocessing)
-- Ajouter une **diarisation automatique** avec [`pyannote-audio`](https://github.com/pyannote/pyannote-audio)
-- Améliorer les prompts et la logique de résumé
-- Créer une interface plus accessible (grands caractères, bouton pause, export)
+- Add voice detection and noise reduction (preprocessing)
+- Integrate automatic speaker diarization with [`pyannote-audio`](https://github.com/pyannote/pyannote-audio)
+- Improve prompt structure and summarization logic
+- Build a more accessible interface (larger text, pause button, export feature)
 
 ---
 
 ## 🛠️ Installation
 
-1. 📌 Ajoutez votre clé API OpenAI dans "app.py" :
+1. 📌 Add your OpenAI API key in "app.py":
 
 client = openai.OpenAI(api_key="YOUR_API_KEY_HERE")
 
-
-2. 📦 Installez les dépendances Python :
+2. 📦 Install Python dependencies :
 
 pip install -r requirements.txt
 
 
-3. 🧠 Compilez Whisper.cpp (requis)
+3. 🧠 Compile Whisper.cpp (required) :
 
-Clonez et compilez whisper.cpp :
+Clone and compile whisper.cpp:
 git clone https://github.com/ggerganov/whisper.cpp
 cd whisper.cpp
-# Compilation avec cuBLAS (pour carte NVIDIA)
+# Compilation with cuBLAS (for NVIDIA GPUs)
 cmake -B build-cublas -DWHISPER_CUBLAS=on
 cmake --build build-cublas --config Release
 
 
-4. 📍 Dans "app.py", modifiez la ligne pointant vers l'emplacement d'installation de whisper :
+4. 📍 In "app.py", update the path to the Whisper executable:
 
 whisper_cmd = "C:\\...\\whisper-cli.exe"
 
 
-5. ▶️ Lancez l'application :
+5. ▶️ Start the application :
 
 python app.py
 
 
-6. 🌐 Ouvrez le navigateur :
+6. 🌐 Open your browser at :
 
 http://localhost:5000
 
 ---
 
-📂 Structure de sortie
+📂 Output Structure
 
-Les résumés sont enregistrés dans un dossier par session :
+Summaries are saved in a folder per session :
 Résumé_du_YYYY-MM-DD_HH-MM-SS/
 
-Contenu typique :
+Typical content :
 
-log_resumes_latest.txt (résumé global actualisé)
+log_resumes_latest.txt (most recent summary)
 
-log_resumes_001.txt, etc. (résumés unitaires)
+log_resumes_001.txt, etc. (individual summaries)
 
-resume_final.txt (résumé global complet)
+resume_final.txt (global final summary)
 
-fichiers .wav enregistrés
+Recorded .wav files
 
-📌 Notes complémentaires
+---
 
-Ce projet a été réalisé dans un but d'apprentissage technique (Python, API, interface, automatisation) avec l’aide ponctuelle de ChatGPT.
+📌 Additional Notes
 
-L’approche locale (sans passer par des solutions cloud clé-en-main) m’a permis de maîtriser chaque étape technique, du son à l’interface.
+This project was created for learning purposes (Python, APIs, interfaces, automation) with occasional assistance from ChatGPT.
+
+Building it locally (without relying on turnkey cloud solutions) allowed me to understand each technical layer, from sound input to visual output.
+
+---
 
 📜 Licence
-Ce projet est mis à disposition à des fins pédagogiques et personnelles uniquement.
-Veuillez ne pas le réutiliser à des fins commerciales ou le redistribuer sans autorisation.
+
+This project is shared for educational and personal use only.
+Please do not reuse it for commercial purposes or redistribute without permission.
 📩 Contact : gautier.belliet@bsb-education.com
 
-🙋‍♂️ Auteur
+---
+
+🙋‍♂️ Author
 
 Gautier Belliet
 
-Curieux des enjeux liés à l’automatisation, à la donnée et à la manière dont l'informatique peut s'intégrer à notre quotidien. 
+Curious about automation, data, and how computing can integrate into our daily lives.
 
-Mon profil LinkedIn : linkedin.com/in/gautierbelliet
-N'hésitez pas à me contacter si vous souhaitez échanger, ce sera toujours avec plaisir.
+LinkedIn : linkedin.com/in/gautierbelliet
+Feel free to reach out if you'd like to connect, it would be a pleasure.
